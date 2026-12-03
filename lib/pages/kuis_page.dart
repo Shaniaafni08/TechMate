@@ -57,14 +57,10 @@ class _KuisPageState extends State<KuisPage> {
   ];
 
   Future<void> _checkAnswer() async {
-    if (_selectedAnswer == -1) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Pilih jawaban terlebih dahulu.')),
-      );
-      return;
-    }
+    if (_selectedAnswer == -1 || _answered) return;
 
     final correctAnswer = _questions[_currentQuestion]['correctAnswer'];
+
     final isCorrect = _selectedAnswer == correctAnswer;
 
     setState(() {
@@ -76,6 +72,7 @@ class _KuisPageState extends State<KuisPage> {
     });
 
     try {
+      await _audioPlayer.stop();
       await _audioPlayer.play(
         AssetSource(isCorrect ? 'audio/correct.mp3' : 'audio/wrong.mp3'),
       );
@@ -83,13 +80,12 @@ class _KuisPageState extends State<KuisPage> {
       debugPrint('Gagal memutar suara: $e');
     }
 
-    if (_currentQuestion == _questions.length - 1) {
-      _tampilkanHasilKuis();
-    }
-  }
-
-  void _nextQuestion() {
+    // Otomatis lanjut jika bukan soal terakhir
     if (_currentQuestion < _questions.length - 1) {
+      await Future.delayed(const Duration(milliseconds: 1000));
+
+      if (!mounted) return;
+
       setState(() {
         _currentQuestion++;
         _selectedAnswer = -1;
@@ -213,127 +209,124 @@ class _KuisPageState extends State<KuisPage> {
 
   @override
   Widget build(BuildContext context) {
-
-if (!_kuisDimulai) {
-  return GradientScaffold(
-    title: 'Kuis',
-    child: Container(
-      width: double.infinity,
-      height: double.infinity,
-      decoration: BoxDecoration(
-        gradient: AppColors.gradient,
-      ),
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          Positioned(
-            top: 35,
-            right: -30,
-            child: CircleAvatar(
-              radius: 75,
-              backgroundColor: Colors.white.withOpacity(0.10),
-            ),
-          ),
-          Positioned(
-            bottom: 35,
-            left: -35,
-            child: CircleAvatar(
-              radius: 90,
-              backgroundColor: Colors.white.withOpacity(0.10),
-            ),
-          ),
-          SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(25),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(28),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.15),
-                    blurRadius: 20,
-                    offset: const Offset(0, 8),
-                  ),
-                ],
+    if (!_kuisDimulai) {
+      return GradientScaffold(
+        title: 'Kuis',
+        child: Container(
+          width: double.infinity,
+          height: double.infinity,
+          decoration: BoxDecoration(gradient: AppColors.gradient),
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              Positioned(
+                top: 35,
+                right: -30,
+                child: CircleAvatar(
+                  radius: 75,
+                  backgroundColor: Colors.white.withOpacity(0.10),
+                ),
               ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Container(
-                    width: 115,
-                    height: 115,
-                    decoration: BoxDecoration(
-                      gradient: AppColors.gradient,
-                      borderRadius: BorderRadius.circular(30),
-                    ),
-                    child: const Icon(
-                      Icons.emoji_events_rounded,
-                      color: Colors.white,
-                      size: 70,
-                    ),
+              Positioned(
+                bottom: 35,
+                left: -35,
+                child: CircleAvatar(
+                  radius: 90,
+                  backgroundColor: Colors.white.withOpacity(0.10),
+                ),
+              ),
+              SingleChildScrollView(
+                padding: const EdgeInsets.all(24),
+                child: Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(25),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(28),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.15),
+                        blurRadius: 20,
+                        offset: const Offset(0, 8),
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 25),
-                  const Text(
-                    'Siap Tantang Dirimu? 🚀',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 23,
-                      fontWeight: FontWeight.bold,
-                      color: AppColors.purple,
-                    ),
-                  ),
-                  const SizedBox(height: 14),
-                  const Text(
-                    'Pilihlah jawaban yang paling tepat dari setiap pertanyaan berikut. Kerjakan dengan teliti dan tunjukkan kemampuan terbaikmu!',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 14,
-                      color: Colors.black87,
-                      height: 1.6,
-                    ),
-                  ),
-                  const SizedBox(height: 28),
-                  SizedBox(
-                    width: double.infinity,
-                    height: 55,
-                    child: ElevatedButton.icon(
-                      onPressed: () {
-                        SystemSound.play(SystemSoundType.click);
-                        HapticFeedback.lightImpact();
-
-                        setState(() {
-                          _kuisDimulai = true;
-                        });
-                      },
-                      icon: const Icon(Icons.play_arrow_rounded),
-                      label: const Text(
-                        'MULAI KUIS',
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Container(
+                        width: 115,
+                        height: 115,
+                        decoration: BoxDecoration(
+                          gradient: AppColors.gradient,
+                          borderRadius: BorderRadius.circular(30),
+                        ),
+                        child: const Icon(
+                          Icons.emoji_events_rounded,
+                          color: Colors.white,
+                          size: 70,
+                        ),
+                      ),
+                      const SizedBox(height: 25),
+                      const Text(
+                        'Siap Tantang Dirimu? 🚀',
+                        textAlign: TextAlign.center,
                         style: TextStyle(
-                          fontSize: 16,
+                          fontSize: 23,
                           fontWeight: FontWeight.bold,
+                          color: AppColors.purple,
                         ),
                       ),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: AppColors.purple,
-                        foregroundColor: Colors.white,
-                        elevation: 5,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(16),
+                      const SizedBox(height: 14),
+                      const Text(
+                        'Pilihlah jawaban yang paling tepat dari setiap pertanyaan berikut. Kerjakan dengan teliti dan tunjukkan kemampuan terbaikmu!',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 14,
+                          color: Colors.black87,
+                          height: 1.6,
                         ),
                       ),
-                    ),
+                      const SizedBox(height: 28),
+                      SizedBox(
+                        width: double.infinity,
+                        height: 55,
+                        child: ElevatedButton.icon(
+                          onPressed: () {
+                            SystemSound.play(SystemSoundType.click);
+                            HapticFeedback.lightImpact();
+
+                            setState(() {
+                              _kuisDimulai = true;
+                            });
+                          },
+                          icon: const Icon(Icons.play_arrow_rounded),
+                          label: const Text(
+                            'MULAI KUIS',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: AppColors.purple,
+                            foregroundColor: Colors.white,
+                            elevation: 5,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(16),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                ],
+                ),
               ),
-            ),
+            ],
           ),
-        ],
-      ),
-    ),
-  );
-}
+        ),
+      );
+    }
 
     final currentQuestion = _questions[_currentQuestion];
 
@@ -342,8 +335,6 @@ if (!_kuisDimulai) {
     final int correctAnswer = currentQuestion['correctAnswer'];
 
     final bool isLastQuestion = _currentQuestion == _questions.length - 1;
-
-    final int score = ((_correctAnswers / _questions.length) * 100).round();
 
     return GradientScaffold(
       title: 'Kuis',
@@ -483,16 +474,18 @@ if (!_kuisDimulai) {
                 child: InkWell(
                   onTap: _answered
                       ? null
-                      : () {
+                      : () async {
                           setState(() {
                             _selectedAnswer = index;
                           });
+
+                          await _checkAnswer();
                         },
                   borderRadius: BorderRadius.circular(16),
                   child: Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
-                      color: isSelected
+                      color: isWrongSelected
                           ? Colors.red.withOpacity(0.12)
                           : showCorrect
                           ? Colors.green.withOpacity(0.12)
@@ -502,14 +495,13 @@ if (!_kuisDimulai) {
 
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(
-                        color: isSelected
+                        color: isWrongSelected
                             ? Colors.red
                             : showCorrect
                             ? Colors.green
                             : isSelected
                             ? AppColors.purple
                             : Colors.transparent,
-
                         width: 1.5,
                       ),
                       boxShadow: [
@@ -572,25 +564,7 @@ if (!_kuisDimulai) {
 
             const SizedBox(height: 10),
 
-            if (!_answered)
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: _checkAnswer,
-                  child: const Text('Periksa Jawaban'),
-                ),
-              ),
-
             const SizedBox(height: 15),
-
-            if (!isLastQuestion)
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: _nextQuestion,
-                  child: const Text('Soal Berikutnya'),
-                ),
-              ),
           ],
         ),
       ),
