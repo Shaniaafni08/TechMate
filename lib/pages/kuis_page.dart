@@ -94,6 +94,24 @@ class _KuisPageState extends State<KuisPage> {
     }
   }
 
+  void _lewatiSoal() {
+    if (_answered) return;
+
+    if (_currentQuestion < _questions.length - 1) {
+      setState(() {
+        _currentQuestion++;
+        _selectedAnswer = -1;
+        _answered = false;
+      });
+    } else {
+      // Jika soal terakhir dilewati, tampilkan tombol Finish
+      setState(() {
+        _selectedAnswer = -1;
+        _answered = true;
+      });
+    }
+  }
+
   void _restartQuiz() {
     setState(() {
       _questions.shuffle();
@@ -114,6 +132,22 @@ class _KuisPageState extends State<KuisPage> {
       _correctAnswers = 0;
       _answered = false;
     });
+  }
+
+  Future<void> _selesaiKuis() async {
+    try {
+      await _audioPlayer.stop();
+
+      // Memutar suara ketika kuis selesai
+      await _audioPlayer.play(AssetSource('audio/finish.mp3'));
+
+      await Future.delayed(const Duration(milliseconds: 1500));
+    } catch (e) {
+      debugPrint('Gagal memutar suara selesai: $e');
+    }
+
+    if (!mounted) return;
+    _tampilkanHasilKuis();
   }
 
   void _tampilkanHasilKuis() {
@@ -292,8 +326,15 @@ class _KuisPageState extends State<KuisPage> {
                         width: double.infinity,
                         height: 55,
                         child: ElevatedButton.icon(
-                          onPressed: () {
-                            SystemSound.play(SystemSoundType.click);
+                          onPressed: () async {
+                            await _audioPlayer.stop();
+
+                            await _audioPlayer.play(
+                              AssetSource('audio/klik.mp3'),
+                            );
+
+                            if (!mounted) return;
+
                             HapticFeedback.lightImpact();
 
                             setState(() {
@@ -563,6 +604,26 @@ class _KuisPageState extends State<KuisPage> {
             }),
 
             const SizedBox(height: 10),
+
+            // Tombol Lewati Soal
+            if (!_answered)
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton(
+                  onPressed: _lewatiSoal,
+                  child: const Text('Lewati Soal'),
+                ),
+              ),
+
+            // Tombol Finish pada soal terakhir
+            if (isLastQuestion && _answered)
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  onPressed: _selesaiKuis,
+                  child: const Text('Finish'),
+                ),
+              ),
 
             const SizedBox(height: 15),
           ],
