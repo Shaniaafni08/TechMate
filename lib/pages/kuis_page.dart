@@ -18,8 +18,21 @@ class _KuisPageState extends State<KuisPage> {
   int _currentQuestion = 0;
   int _selectedAnswer = -1;
   int _correctAnswers = 0;
+
   bool _answered = false;
   bool _kuisDimulai = false;
+
+  // Menyimpan nomor soal yang dilewati
+  final List<int> _soalDilewati = [];
+
+  // Menandai proses mengulang soal yang dilewati
+  bool _sedangMengulangSoal = false;
+
+  // Urutan soal yang sedang diulang
+  int _urutanSoalDilewati = 0;
+
+  // Menandai semua soal sudah selesai dikerjakan
+  bool _semuaSoalSelesai = false;
 
   final List<Map<String, dynamic>> _questions = [
     {
@@ -80,40 +93,79 @@ class _KuisPageState extends State<KuisPage> {
       debugPrint('Gagal memutar suara: $e');
     }
 
-    // Otomatis lanjut jika bukan soal terakhir
-    if (_currentQuestion < _questions.length - 1) {
-      await Future.delayed(const Duration(milliseconds: 1000));
+    await Future.delayed(const Duration(milliseconds: 1000));
 
-      if (!mounted) return;
+    if (!mounted) return;
 
-      setState(() {
-        _currentQuestion++;
-        _selectedAnswer = -1;
-        _answered = false;
-      });
-    }
+    setState(() {
+      if (_sedangMengulangSoal) {
+        // Lanjut ke soal dilewati berikutnya
+        _urutanSoalDilewati++;
+
+        if (_urutanSoalDilewati < _soalDilewati.length) {
+          _currentQuestion = _soalDilewati[_urutanSoalDilewati];
+
+          _selectedAnswer = -1;
+          _answered = false;
+        } else {
+          // Semua soal yang dilewati sudah dikerjakan
+          _semuaSoalSelesai = true;
+          _answered = true;
+        }
+      } else {
+        // Lanjut ke soal utama berikutnya
+        if (_currentQuestion < _questions.length - 1) {
+          _currentQuestion++;
+          _selectedAnswer = -1;
+          _answered = false;
+        } else {
+          // Soal utama sudah selesai
+          _mulaiPengulanganSoal();
+        }
+      }
+    });
   }
 
   void _lewatiSoal() {
-    if (_answered) return;
+    if (_answered || _sedangMengulangSoal) return;
 
-    if (_currentQuestion < _questions.length - 1) {
-      setState(() {
+    setState(() {
+      // Simpan nomor soal yang dilewati
+      if (!_soalDilewati.contains(_currentQuestion)) {
+        _soalDilewati.add(_currentQuestion);
+      }
+
+      // Jika masih ada soal utama berikutnya
+      if (_currentQuestion < _questions.length - 1) {
         _currentQuestion++;
         _selectedAnswer = -1;
         _answered = false;
-      });
-    } else {
-      // Jika soal terakhir dilewati, tampilkan tombol Finish
-      setState(() {
-        _selectedAnswer = -1;
-        _answered = true;
-      });
+      } else {
+        // Jika semua soal utama sudah dilewati/dikerjakan,
+        // mulai mengulang soal yang dilewati
+        _mulaiPengulanganSoal();
+      }
+    });
+  }
+
+  // Memulai pengerjaan ulang soal yang dilewati
+  void _mulaiPengulanganSoal() {
+    if (_soalDilewati.isEmpty) {
+      _semuaSoalSelesai = true;
+      _answered = true;
+      return;
     }
+
+    _sedangMengulangSoal = true;
+    _urutanSoalDilewati = 0;
+    _currentQuestion = _soalDilewati[0];
+    _selectedAnswer = -1;
+    _answered = false;
   }
 
   void _restartQuiz() {
     setState(() {
+      // Acak urutan soal dan pilihan jawaban
       _questions.shuffle();
 
       for (var question in _questions) {
@@ -127,10 +179,19 @@ class _KuisPageState extends State<KuisPage> {
         question['correctAnswer'] = answers.indexOf(correctText);
       }
 
+      // Reset seluruh proses kuis
       _currentQuestion = 0;
       _selectedAnswer = -1;
       _correctAnswers = 0;
       _answered = false;
+
+      // Kosongkan daftar soal yang dilewati
+      _soalDilewati.clear();
+
+      // Reset proses pengulangan
+      _sedangMengulangSoal = false;
+      _urutanSoalDilewati = 0;
+      _semuaSoalSelesai = false;
     });
   }
 
@@ -606,7 +667,7 @@ class _KuisPageState extends State<KuisPage> {
             const SizedBox(height: 10),
 
             // Tombol Lewati Soal
-            if (!_answered)
+            if (!_answered && !_sedangMengulangSoal)
               SizedBox(
                 width: double.infinity,
                 child: OutlinedButton(
@@ -615,8 +676,8 @@ class _KuisPageState extends State<KuisPage> {
                 ),
               ),
 
-            // Tombol Finish pada soal terakhir
-            if (isLastQuestion && _answered)
+            // Tombol Finish setelah semua soal selesai
+            if (_semuaSoalSelesai)
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
