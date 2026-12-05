@@ -61,13 +61,12 @@ class WelcomePage extends StatelessWidget {
 
                   const SizedBox(height: 35),
 
-                  // Ilustrasi robot
+                  // Ilustrasi robot TechMate
                   Container(
-                    width: 220,
-                    height: 190,
+                    width: double.infinity,
+                    height: 250,
                     decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(35),
+                      borderRadius: BorderRadius.circular(28),
                       boxShadow: [
                         BoxShadow(
                           color: Colors.black.withOpacity(0.12),
@@ -76,14 +75,13 @@ class WelcomePage extends StatelessWidget {
                         ),
                       ],
                     ),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(35),
-                      child: Image.asset(
-                        'assets/images/robot_techmate.png',
-                        width: 220,
-                        height: 190,
-                        fit: BoxFit.contain,
-                      ),
+                    clipBehavior: Clip.antiAlias,
+                    child: Image.asset(
+                      'assets/images/robot_techmate.png',
+                      width: double.infinity,
+                      height: 250,
+                      fit: BoxFit.cover,
+                      alignment: Alignment.center,
                     ),
                   ),
 
