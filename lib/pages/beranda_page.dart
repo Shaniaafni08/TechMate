@@ -105,8 +105,8 @@ class _BerandaPageState extends State<BerandaPage> {
                       borderRadius: BorderRadius.circular(15),
                     ),
                     child: const Icon(
-                      Icons.memory,
-                      color: Colors.black,
+                      Icons.memory_rounded,
+                      color: Colors.white,
                       size: 27,
                     ),
                   ),
