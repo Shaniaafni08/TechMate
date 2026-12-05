@@ -436,8 +436,6 @@ class _KuisPageState extends State<KuisPage> {
 
     final int correctAnswer = currentQuestion['correctAnswer'];
 
-    final bool isLastQuestion = _currentQuestion == _questions.length - 1;
-
     return GradientScaffold(
       title: 'Kuis',
       child: SingleChildScrollView(
