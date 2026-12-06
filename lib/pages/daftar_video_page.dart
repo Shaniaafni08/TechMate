@@ -261,16 +261,81 @@ class DaftarVideoPage extends StatelessWidget {
                             height: 36,
                             child: ElevatedButton.icon(
                               onPressed: () {
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (_) => PemutarVideoPage(
-                                      judul: video['judul']!,
-                                      assetPath: video['file']!,
-                                    ),
-                                  ),
+                                showDialog(
+                                  context: context,
+                                  builder: (dialogContext) {
+                                    return AlertDialog(
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(20),
+                                      ),
+                                      title: const Row(
+                                        children: [
+                                          Icon(
+                                            Icons.lightbulb_rounded,
+                                            color: Color(0xFF6A35D9),
+                                          ),
+                                          SizedBox(width: 10),
+                                          Expanded(
+                                            child: Text(
+                                              'Petunjuk Video',
+                                              style: TextStyle(
+                                                fontWeight: FontWeight.bold,
+                                              ),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      content: const Text(
+                                        'Sebelum mulai menonton, perhatikan beberapa hal berikut:\n\n'
+                                        '• Tonton video dengan saksama.\n'
+                                        '• Perhatikan informasi penting dalam video.\n'
+                                        '• Di tengah video akan muncul aktivitas interaktif.\n'
+                                        '• Jawablah pertanyaan dengan benar.\n\n'
+                                        'Pastikan kamu memahami materi sebelum menjawab, ya!',
+                                        style: TextStyle(
+                                          fontSize: 14,
+                                          height: 1.6,
+                                        ),
+                                      ),
+                                      actions: [
+                                        TextButton(
+                                          onPressed: () {
+                                            Navigator.pop(dialogContext);
+                                          },
+                                          child: const Text(
+                                            'Nanti',
+                                            style: TextStyle(
+                                              color: Colors.grey,
+                                            ),
+                                          ),
+                                        ),
+                                        ElevatedButton(
+                                          onPressed: () {
+                                            Navigator.pop(dialogContext);
+
+                                            Navigator.push(
+                                              context,
+                                              MaterialPageRoute(
+                                                builder: (_) =>
+                                                    PemutarVideoPage(
+                                                      judul: video['judul']!,
+                                                      assetPath: video['file']!,
+                                                    ),
+                                              ),
+                                            );
+                                          },
+                                          style: ElevatedButton.styleFrom(
+                                            backgroundColor: warna,
+                                            foregroundColor: Colors.white,
+                                          ),
+                                          child: const Text('Mengerti, Mulai'),
+                                        ),
+                                      ],
+                                    );
+                                  },
                                 );
                               },
+
                               icon: const Icon(
                                 Icons.play_arrow_rounded,
                                 size: 18,
