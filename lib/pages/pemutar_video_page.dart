@@ -25,11 +25,15 @@ class _PemutarVideoPageState extends State<PemutarVideoPage> {
   final AudioPlayer _audioPlayer = AudioPlayer();
 
   // Pengaturan aktivitas interaktif di tengah video
-  bool _aktivitasSudahMuncul = false;
+  int _nomorAktivitasBerikutnya = 0;
   bool _dialogAktivitasTampil = false;
 
   // Waktu sementara untuk memunculkan pertanyaan
-  static const Duration _waktuAktivitas = Duration(minutes: 2);
+  Duration get _waktuAktivitas {
+    return Duration(
+      milliseconds: _controller.value.duration.inMilliseconds ~/ 2,
+    );
+  }
 
   @override
   void initState() {
@@ -49,25 +53,37 @@ class _PemutarVideoPageState extends State<PemutarVideoPage> {
 
   void _cekWaktuAktivitas() {
     if (!mounted ||
-        _aktivitasSudahMuncul ||
         _dialogAktivitasTampil ||
         !_controller.value.isInitialized) {
       return;
     }
 
     final posisiVideo = _controller.value.position;
-    final sedangDiputar = _controller.value.isPlaying;
+    final durasiVideo = _controller.value.duration;
 
-    if (sedangDiputar && posisiVideo >= _waktuAktivitas) {
-      // Mencegah popup muncul lebih dari satu kali
-      _aktivitasSudahMuncul = true;
+    if (!_controller.value.isPlaying) return;
+
+    // Soal muncul pada 25%, 50%, dan 75% durasi video.
+    const titikAktivitas = [0.25, 0.50, 0.75];
+
+    if (_nomorAktivitasBerikutnya >= 3) return;
+
+    final waktuMuncul = Duration(
+      milliseconds:
+          (durasiVideo.inMilliseconds *
+                  titikAktivitas[_nomorAktivitasBerikutnya])
+              .round(),
+    );
+
+    if (posisiVideo >= waktuMuncul) {
+      final nomorSoal = _nomorAktivitasBerikutnya;
+
+      _nomorAktivitasBerikutnya++;
       _dialogAktivitasTampil = true;
 
-      // Menghentikan video secara otomatis
       _controller.pause();
 
-      // Langsung menampilkan popup pertanyaan
-      _tampilkanAktivitasDiVideo();
+      _tampilkanAktivitasDiVideo(nomorSoal);
     }
   }
 
@@ -80,209 +96,261 @@ class _PemutarVideoPageState extends State<PemutarVideoPage> {
     }
   }
 
+  Future<void> _tampilkanAktivitasDiVideo(int nomorSoal) async {
+    int? jawabanDipilih;
+    String? pesan;
+    bool jawabanBenar = false;
 
-Future<void> _tampilkanAktivitasDiVideo() async {
-  int? jawabanDipilih;
-  String? pesan;
-  bool jawabanBenar = false;
+    // DAFTAR SOAL SETIAP VIDEO
+    // Kamu bisa mengubah pertanyaan, pilihan, dan jawaban benar di sini.
+    late final List<Map<String, dynamic>> daftarSoal;
 
-  // Soal disesuaikan dengan judul video
-  late final Map<String, dynamic> aktivitas;
+    switch (widget.judul) {
+      case 'Pengertian Teknologi':
+        daftarSoal = [
+          {
+            'pertanyaan': 'Apa yang dimaksud dengan teknologi?',
+            'pilihan': [
+              'Alat dan cara untuk membantu pekerjaan manusia',
+              'Kegiatan bermain tanpa tujuan',
+              'Alat yang hanya digunakan untuk hiburan',
+              'Kegiatan yang tidak membutuhkan pengetahuan',
+            ],
+            'jawabanBenar': 0,
+          },
+          {
+            'pertanyaan': 'Apa tujuan utama penggunaan teknologi?',
+            'pilihan': [
+              'Membuat pekerjaan semakin sulit',
+              'Mempermudah aktivitas manusia',
+              'Mengurangi komunikasi',
+              'Menghambat pekerjaan',
+            ],
+            'jawabanBenar': 1,
+          },
+          {
+            'pertanyaan':
+                'Manakah contoh teknologi dalam kehidupan sehari-hari?',
+            'pilihan': [
+              'Batu dan pasir',
+              'Daun dan ranting',
+              'Smartphone dan komputer',
+              'Air dan tanah',
+            ],
+            'jawabanBenar': 2,
+          },
+        ];
+        break;
 
-  switch (widget.judul) {
-    case 'Pengertian Teknologi':
-      aktivitas = {
-        'pertanyaan':
-            'Apa tujuan utama penggunaan teknologi dalam kehidupan sehari-hari?',
-        'pilihan': [
-          'Mempermudah pekerjaan manusia',
-          'Membuat pekerjaan semakin sulit',
-          'Menghilangkan kebutuhan belajar',
-          'Membatasi komunikasi',
-        ],
-        'jawabanBenar': 0,
-      };
-      break;
+      case 'Perkembangan Teknologi':
+        daftarSoal = [
+          {
+            'pertanyaan': 'Bagaimana manusia berkomunikasi pada zaman dahulu?',
+            'pilihan': [
+              'Menggunakan video call',
+              'Menggunakan surat',
+              'Menggunakan media sosial',
+              'Menggunakan email',
+            ],
+            'jawabanBenar': 1,
+          },
+          {
+            'pertanyaan':
+                'Apa contoh perkembangan teknologi komunikasi saat ini?',
+            'pilihan': [
+              'Mesin tik',
+              'Surat tulisan tangan',
+              'Panggilan video melalui smartphone',
+              'Kentongan',
+            ],
+            'jawabanBenar': 2,
+          },
+          {
+            'pertanyaan': 'Apa dampak perkembangan teknologi komunikasi?',
+            'pilihan': [
+              'Komunikasi menjadi lebih mudah dan cepat',
+              'Komunikasi menjadi semakin sulit',
+              'Manusia tidak bisa bertukar informasi',
+              'Jarak komunikasi semakin terbatas',
+            ],
+            'jawabanBenar': 0,
+          },
+        ];
+        break;
 
-    case 'Perkembangan Teknologi':
-      aktivitas = {
-        'pertanyaan':
-            'Manakah contoh perkembangan teknologi komunikasi saat ini?',
-        'pilihan': [
-          'Mengirim surat menggunakan kurir saja',
-          'Menggunakan panggilan video melalui smartphone',
-          'Menulis pesan di atas kertas',
-          'Menggunakan mesin tik',
-        ],
-        'jawabanBenar': 1,
-      };
-      break;
+      case 'Manfaat Teknologi':
+        daftarSoal = [
+          {
+            'pertanyaan': 'Apa manfaat teknologi dalam bidang pendidikan?',
+            'pilihan': [
+              'Membatasi sumber belajar',
+              'Mempermudah mencari informasi pembelajaran',
+              'Menghilangkan kegiatan belajar',
+              'Membuat siswa tidak perlu membaca',
+            ],
+            'jawabanBenar': 1,
+          },
+          {
+            'pertanyaan': 'Bagaimana teknologi membantu pekerjaan manusia?',
+            'pilihan': [
+              'Membuat pekerjaan lebih lama',
+              'Menghambat penyelesaian tugas',
+              'Membantu pekerjaan menjadi lebih efektif',
+              'Mengurangi semua aktivitas manusia',
+            ],
+            'jawabanBenar': 2,
+          },
+          {
+            'pertanyaan':
+                'Apa contoh pemanfaatan teknologi dalam kehidupan sehari-hari?',
+            'pilihan': [
+              'Menggunakan aplikasi peta untuk mencari lokasi',
+              'Menghindari semua informasi',
+              'Tidak menggunakan alat komunikasi',
+              'Mengirim pesan melalui batu',
+            ],
+            'jawabanBenar': 0,
+          },
+        ];
+        break;
 
-    case 'Manfaat Teknologi':
-      aktivitas = {
-        'pertanyaan':
-            'Bagaimana teknologi dapat membantu siswa dalam kegiatan belajar?',
-        'pilihan': [
-          'Mengurangi kesempatan memperoleh informasi',
-          'Membuat siswa tidak perlu belajar',
-          'Mempermudah mencari materi dan mengikuti pembelajaran online',
-          'Menghilangkan semua tugas sekolah',
-        ],
-        'jawabanBenar': 2,
-      };
-      break;
+      default:
+        daftarSoal = [
+          {
+            'pertanyaan': 'Apa salah satu manfaat teknologi?',
+            'pilihan': [
+              'Mempermudah aktivitas manusia',
+              'Mempersulit komunikasi',
+              'Menghambat pekerjaan',
+              'Membatasi informasi',
+            ],
+            'jawabanBenar': 0,
+          },
+        ];
+    }
 
-    default:
-      aktivitas = {
-        'pertanyaan':
-            'Apa salah satu manfaat teknologi dalam kehidupan sehari-hari?',
-        'pilihan': [
-          'Mempermudah aktivitas manusia',
-          'Mempersulit komunikasi',
-          'Menghambat pekerjaan',
-          'Membatasi informasi',
-        ],
-        'jawabanBenar': 0,
-      };
-  }
+    final hasil = await showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (dialogContext) {
+        return StatefulBuilder(
+          builder: (context, setDialogState) {
+            final soal = daftarSoal[nomorSoal];
+            final List<String> pilihan = List<String>.from(soal['pilihan']);
 
-  final List<String> pilihan =
-      List<String>.from(aktivitas['pilihan']);
+            final int kunciJawaban = soal['jawabanBenar'];
 
-  final int kunciJawaban = aktivitas['jawabanBenar'];
-
-  final hasil = await showDialog<bool>(
-    context: context,
-    barrierDismissible: false,
-    builder: (dialogContext) {
-      return StatefulBuilder(
-        builder: (context, setDialogState) {
-          return AlertDialog(
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(22),
-            ),
-            title: const Row(
-              children: [
-                Icon(
-                  Icons.auto_awesome,
-                  color: Color(0xFF6A35D9),
-                ),
-                SizedBox(width: 8),
-                Expanded(
-                  child: Text('Aktivitas Interaktif'),
-                ),
-              ],
-            ),
-            content: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  aktivitas['pertanyaan'],
-                  style: const TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w600,
+            return AlertDialog(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(22),
+              ),
+              title: const Row(
+                children: [
+                  Icon(Icons.auto_awesome, color: Color(0xFF6A35D9)),
+                  SizedBox(width: 8),
+                  Expanded(child: Text('Aktivitas Interaktif')),
+                ],
+              ),
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Pertanyaan ${nomorSoal + 1} dari ${daftarSoal.length}',
+                    style: const TextStyle(
+                      color: Color(0xFF6A35D9),
+                      fontWeight: FontWeight.bold,
+                      fontSize: 13,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 16),
+                  const SizedBox(height: 12),
+                  Text(
+                    soal['pertanyaan'],
+                    style: const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
 
-                ...List.generate(pilihan.length, (index) {
-                  return Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
-                    child: SizedBox(
-                      width: double.infinity,
-                      child: OutlinedButton(
-                        onPressed: jawabanBenar
-                            ? null
-                            : () async {
-                                final benar =
-                                    index == kunciJawaban;
+                  ...List.generate(pilihan.length, (index) {
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: SizedBox(
+                        width: double.infinity,
+                        child: OutlinedButton(
+                          onPressed: jawabanBenar
+                              ? null
+                              : () async {
+                                  final benar = index == kunciJawaban;
 
-                                if (benar) {
-                                  setDialogState(() {
-                                    jawabanDipilih = index;
-                                    jawabanBenar = true;
-                                    pesan =
-                                        'Benar! Jawaban kamu tepat 🎉';
-                                  });
+                                  if (benar) {
+                                    setDialogState(() {
+                                      jawabanDipilih = index;
+                                      jawabanBenar = true;
+                                      pesan = 'Benar! Jawaban kamu tepat 🎉';
+                                    });
 
-                                  // Efek suara jawaban benar
-                                  await _putarEfek('correct.mp3');
+                                    await _putarEfek('correct.mp3');
 
-                                  await Future.delayed(
-                                    const Duration(
-                                      milliseconds: 1000,
-                                    ),
-                                  );
-
-                                  if (dialogContext.mounted) {
-                                    Navigator.pop(
-                                      dialogContext,
-                                      true,
+                                    await Future.delayed(
+                                      const Duration(milliseconds: 1000),
                                     );
+
+                                    if (!dialogContext.mounted) return;
+                                    Navigator.pop(dialogContext, true);
+                                  } else {
+                                    setDialogState(() {
+                                      jawabanDipilih = index;
+                                      pesan = 'Belum tepat, coba lagi ya! 💪';
+                                    });
+
+                                    await _putarEfek('wrong.mp3');
                                   }
-                                } else {
-                                  // Efek suara jawaban salah
-                                  await _putarEfek('wrong.mp3');
-
-                                  if (!dialogContext.mounted) return;
-
-                                  setDialogState(() {
-                                    jawabanDipilih = index;
-                                    pesan =
-                                        'Belum tepat, coba lagi ya! 💪';
-                                  });
-                                }
-                              },
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor: jawabanDipilih == index
-                              ? (jawabanBenar
-                                  ? Colors.green
-                                  : Colors.red)
-                              : const Color(0xFF6A35D9),
-                          side: BorderSide(
-                            color: jawabanDipilih == index
-                                ? (jawabanBenar
-                                    ? Colors.green
-                                    : Colors.red)
+                                },
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: jawabanDipilih == index
+                                ? (jawabanBenar ? Colors.green : Colors.red)
                                 : const Color(0xFF6A35D9),
+                            side: BorderSide(
+                              color: jawabanDipilih == index
+                                  ? (jawabanBenar ? Colors.green : Colors.red)
+                                  : const Color(0xFF6A35D9),
+                            ),
+                          ),
+                          child: Text(
+                            '${String.fromCharCode(65 + index)}. ${pilihan[index]}',
                           ),
                         ),
-                        child: Text(
-                          '${String.fromCharCode(65 + index)}. ${pilihan[index]}',
-                        ),
+                      ),
+                    );
+                  }),
+
+                  if (pesan != null)
+                    Text(
+                      pesan!,
+                      style: TextStyle(
+                        color: jawabanBenar ? Colors.green : Colors.red,
+                        fontWeight: FontWeight.bold,
                       ),
                     ),
-                  );
-                }),
+                ],
+              ),
+            );
+          },
+        );
+      },
+    );
 
-                if (pesan != null)
-                  Text(
-                    pesan!,
-                    style: TextStyle(
-                      color: jawabanBenar
-                          ? Colors.green
-                          : Colors.red,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-              ],
-            ),
-          );
-        },
-      );
-    },
-  );
+    _dialogAktivitasTampil = false;
 
-  _dialogAktivitasTampil = false;
+    if (!mounted) return;
 
-  if (!mounted) return;
-
-  // Video dilanjutkan setelah jawaban benar
-  if (hasil == true) {
-    await _controller.play();
+    // Video dilanjutkan setelah semua soal selesai dijawab benar.
+    if (hasil == true) {
+      await _controller.play();
+    }
   }
-}
 
   @override
   void dispose() {
