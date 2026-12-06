@@ -1818,6 +1818,45 @@ class _MateriBelajarPageState extends State<MateriBelajarPage> {
 
             const SizedBox(height: 12),
 
+            // Gambar ilustrasi materi
+            if (_slides[_slideAktif]['gambar'] != null) ...[
+              Container(
+                width: double.infinity,
+                height: 210,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(22),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.06),
+                      blurRadius: 12,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
+                ),
+                clipBehavior: Clip.antiAlias,
+                child: Padding(
+                  padding: const EdgeInsets.all(8),
+                  child: Image.asset(
+                    _slides[_slideAktif]['gambar'] as String,
+                    width: double.infinity,
+                    height: 210,
+                    fit: BoxFit.contain,
+                    errorBuilder: (context, error, stackTrace) {
+                      return const Center(
+                        child: Icon(
+                          Icons.image_not_supported_rounded,
+                          size: 50,
+                          color: AppColors.purple,
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ),
+              const SizedBox(height: 20),
+            ],
+
             // REVISI 12: Menampilkan isi sesuai jenis slide
             Text(
               _slides[_slideAktif]['isi'],
@@ -1855,33 +1894,6 @@ class _MateriBelajarPageState extends State<MateriBelajarPage> {
             ],
 
             const SizedBox(height: 24),
-
-            // Ilustrasi untuk setiap slide materi
-            Center(
-              child: Container(
-                width: 160,
-                height: 140,
-                decoration: BoxDecoration(
-                  color: AppColors.purple.withValues(alpha: 0.10),
-                  borderRadius: BorderRadius.circular(24),
-                ),
-                child: _slides[_slideAktif]['gambar'] != null
-                    ? ClipRRect(
-                        borderRadius: BorderRadius.circular(24),
-                        child: Image.asset(
-                          _slides[_slideAktif]['gambar'],
-                          width: 160,
-                          height: 140,
-                          fit: BoxFit.cover,
-                        ),
-                      )
-                    : Icon(
-                        _slides[_slideAktif]['ikon'] as IconData,
-                        size: 80,
-                        color: AppColors.purple,
-                      ),
-              ),
-            ),
 
             const SizedBox(height: 24),
 
