@@ -30,6 +30,24 @@ class DaftarVideoPage extends StatelessWidget {
       'file': 'assets/videos/video2.mp4',
       'gambar': 'assets/images/video2.png',
     },
+    {
+      'judul': 'Kecerdasan Buatan',
+      'deskripsi': 'Mempelajari tentang Kercerdasan Buatan .',
+      'file': 'assets/videos/kecerdasan_buatan.mp4',
+      'gambar': 'assets/images/robot_techmate.png',
+    },
+    {
+      'judul': 'Jaringan dan Internet',
+      'deskripsi': 'Mempelajari pengertian jaringan komputer, jenis-jenis jaringan, serta cara internet menghubungkan berbagai perangkat..',
+      'file': 'assets/videos/internet.mp4',
+      'gambar': 'assets/images/jaringan.png',
+    },
+    {
+      'judul': 'Keamanan Perangkat Digital',
+      'deskripsi': 'Memahami cara melindungi data dan informasi pribadi, mengenali ancaman digital, serta menggunakan internet dengan aman..',
+      'file': 'assets/videos/keamanan.mp4',
+      'gambar': 'assets/images/keamanan_digital.png',
+    },
   ];
 
   @override
