@@ -560,6 +560,7 @@ class _MateriBelajarPageState extends State<MateriBelajarPage> {
                 'menampilkan hasilnya.',
 
             'ikon': Icons.computer_rounded,
+            'gambar': 'assets/images/sistem.png',
           },
           {
             'judul': 'Hardware (Perangkat Keras)',
@@ -584,6 +585,7 @@ class _MateriBelajarPageState extends State<MateriBelajarPage> {
                 'menampilkan hasil ketikan.',
 
             'ikon': Icons.desktop_windows_rounded,
+            'gambar': 'assets/images/hardware.png',
           },
           {
             'judul': 'Komponen Utama Hardware',
@@ -612,6 +614,7 @@ class _MateriBelajarPageState extends State<MateriBelajarPage> {
                 'mendukung agar komputer dapat bekerja dengan baik.',
 
             'ikon': Icons.memory_rounded,
+            'gambar': 'assets/images/hardware1.png',
           },
           {
             'judul': 'Software (Perangkat Lunak)',
@@ -638,6 +641,7 @@ class _MateriBelajarPageState extends State<MateriBelajarPage> {
                 'mengatur halaman, dan menyimpan dokumen.',
 
             'ikon': Icons.apps_rounded,
+            'gambar': 'assets/images/software.png',
           },
           {
             'judul': 'Jenis-Jenis Software',
@@ -650,6 +654,7 @@ class _MateriBelajarPageState extends State<MateriBelajarPage> {
                 '3. Utility: membantu merawat dan melindungi komputer, '
                 'contohnya antivirus.',
             'ikon': Icons.settings_applications_rounded,
+            'gambar': 'assets/images/software1.png',
           },
           {
             'jenis': 'aktivitas',
@@ -672,6 +677,7 @@ class _MateriBelajarPageState extends State<MateriBelajarPage> {
                 'Contohnya siswa, guru, programmer, operator komputer, '
                 'dan teknisi.',
             'ikon': Icons.person_rounded,
+            'gambar': 'assets/images/brainware.png',
           },
           {
             'judul': 'Hubungan Ketiga Komponen',
@@ -682,6 +688,7 @@ class _MateriBelajarPageState extends State<MateriBelajarPage> {
                 'memberikan instruksi, sedangkan brainware memberikan '
                 'perintah dan mengoperasikan komputer.',
             'ikon': Icons.hub_rounded,
+            'gambar': 'assets/images/brainware.jpg',
           },
           {
             'judul': 'Cara Kerja Sistem Komputer',
@@ -694,6 +701,7 @@ class _MateriBelajarPageState extends State<MateriBelajarPage> {
                 'Contoh: saat mengetik tugas, komputer menerima '
                 'ketikan, mengolahnya, lalu menampilkan tulisan di layar.',
             'ikon': Icons.sync_alt_rounded,
+            'gambar': 'assets/images/komputer.jpg',
           },
 
           {
@@ -721,6 +729,7 @@ class _MateriBelajarPageState extends State<MateriBelajarPage> {
                 'Dengan memahami sistem komputer, kita dapat '
                 'menggunakan teknologi dengan lebih baik.',
             'ikon': Icons.school_rounded,
+            'gambar': 'assets/images/robot_techmate.png',
           },
         ];
 
@@ -760,6 +769,7 @@ class _MateriBelajarPageState extends State<MateriBelajarPage> {
                 'informasi, dan meningkatkan efisiensi penggunaan '
                 'sumber daya.',
             'ikon': Icons.lan_rounded,
+             'gambar': 'assets/images/jaringan.png',
           },
           {
             'judul': 'Tujuan dan Manfaat Jaringan Komputer',
@@ -795,6 +805,7 @@ class _MateriBelajarPageState extends State<MateriBelajarPage> {
                 'pengelolaan data siswa, dan penggunaan laboratorium '
                 'komputer.',
             'ikon': Icons.share_rounded,
+             'gambar': 'assets/images/jaringan1.png',
           },
           {
             'judul': 'Jenis-Jenis Jaringan Komputer',
@@ -829,6 +840,7 @@ class _MateriBelajarPageState extends State<MateriBelajarPage> {
                 'Semakin luas cakupan wilayahnya, semakin besar pula '
                 'kebutuhan infrastruktur yang digunakan.',
             'ikon': Icons.account_tree_rounded,
+             'gambar': 'assets/images/jaringan2.png',
           },
           {
             'jenis': 'aktivitas',
@@ -875,6 +887,7 @@ class _MateriBelajarPageState extends State<MateriBelajarPage> {
                 'jarak, kecepatan, kondisi lingkungan, dan biaya '
                 'pemasangan jaringan.',
             'ikon': Icons.cable_rounded,
+             'gambar': 'assets/images/jaringan4.png',
           },
           {
             'judul': 'Perangkat Jaringan Komputer',
