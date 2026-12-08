@@ -34,40 +34,253 @@ class _KuisPageState extends State<KuisPage> {
   // Menandai semua soal sudah selesai dikerjakan
   bool _semuaSoalSelesai = false;
 
-  final List<Map<String, dynamic>> _questions = [
-    {
-      'question': 'Manakah yang termasuk perangkat keras komputer?',
-      'answers': ['Microsoft Word', 'Keyboard', 'Google Chrome', 'Windows'],
-      'correctAnswer': 1,
-    },
-    {
-      'question':
-          'Perhatikan gambar berikut. Perangkat apakah yang ditampilkan?',
-      'image': 'assets/images/komputer.jpg',
-      'answers': ['Komputer', 'Printer', 'Scanner', 'Speaker'],
-      'correctAnswer': 0,
-    },
-    {
-      'question': 'Manakah yang termasuk sistem operasi?',
-      'answers': ['Google Chrome', 'Microsoft Word', 'Windows', 'Keyboard'],
-      'correctAnswer': 2,
-    },
-    {
-      'question': 'Apa kepanjangan dari CPU?',
-      'answers': [
-        'Central Processing Unit',
-        'Computer Personal Unit',
-        'Central Program Utility',
-        'Computer Processing User',
-      ],
-      'correctAnswer': 0,
-    },
-    {
-      'question': 'Perangkat yang digunakan untuk mencetak dokumen adalah...',
-      'answers': ['Monitor', 'Printer', 'Keyboard', 'Mouse'],
-      'correctAnswer': 1,
-    },
-  ];
+  
+final List<Map<String, dynamic>> _questions = [
+  // SOAL 1
+  {
+    'question': 'Apa manfaat utama teknologi dalam kehidupan sehari-hari?',
+    'answers': [
+      'Mempersulit pekerjaan manusia',
+      'Membantu pekerjaan menjadi lebih mudah',
+      'Menghilangkan kebutuhan belajar',
+      'Mengurangi komunikasi',
+    ],
+    'correctAnswer': 1,
+  },
+
+  // SOAL 2
+  {
+    'question': 'Teknologi yang digunakan untuk berkomunikasi jarak jauh adalah...',
+    'answers': [
+      'Smartphone',
+      'Penggaris',
+      'Pensil',
+      'Buku tulis',
+    ],
+    'correctAnswer': 0,
+  },
+
+  // SOAL 3
+  {
+    'question': 'Komponen komputer yang berfungsi menampilkan hasil pengolahan data adalah...',
+    'answers': [
+      'Keyboard',
+      'Mouse',
+      'Monitor',
+      'Scanner',
+    ],
+    'correctAnswer': 2,
+  },
+
+  // SOAL 4
+  {
+    'question': 'Manakah yang termasuk perangkat input?',
+    'answers': [
+      'Printer',
+      'Speaker',
+      'Monitor',
+      'Mouse',
+    ],
+    'correctAnswer': 3,
+  },
+
+  // SOAL 5
+  {
+    'question': 'RAM pada komputer berfungsi untuk...',
+    'answers': [
+      'Menyimpan data sementara saat komputer bekerja',
+      'Mencetak dokumen',
+      'Menampilkan gambar',
+      'Mengeluarkan suara',
+    ],
+    'correctAnswer': 0,
+  },
+
+  // SOAL 6
+  {
+    'question': 'Berikut ini yang termasuk perangkat lunak aplikasi adalah...',
+    'answers': [
+      'Keyboard',
+      'Microsoft PowerPoint',
+      'Monitor',
+      'Processor',
+    ],
+    'correctAnswer': 1,
+  },
+
+  // SOAL 7
+  {
+    'question': 'Siapakah yang bertugas memperbaiki komputer ketika mengalami kerusakan?',
+    'answers': [
+      'Brainware',
+      'Pengguna biasa',
+      'Teknisi komputer',
+      'Pengunjung internet',
+    ],
+    'correctAnswer': 2,
+  },
+
+  // SOAL 8
+  {
+    'question': 'Tahapan pertama dalam cara kerja sistem komputer disebut...',
+    'answers': [
+      'Output',
+      'Storage',
+      'Process',
+      'Input',
+    ],
+    'correctAnswer': 3,
+  },
+
+  // SOAL 9
+  {
+    'question': 'Jaringan komputer yang mencakup wilayah sangat luas antarnegara disebut...',
+    'answers': [
+      'LAN',
+      'WAN',
+      'PAN',
+      'Bluetooth',
+    ],
+    'correctAnswer': 1,
+  },
+
+  // SOAL 10
+  {
+    'question': 'Apa kepanjangan dari Wi-Fi?',
+    'answers': [
+      'Wireless Fidelity',
+      'Wide File',
+      'Wire Finder',
+      'Web Information',
+    ],
+    'correctAnswer': 0,
+  },
+
+  // SOAL 11
+  {
+    'question': 'Perangkat yang menghubungkan beberapa jaringan komputer adalah...',
+    'answers': [
+      'Keyboard',
+      'Monitor',
+      'Router',
+      'Printer',
+    ],
+    'correctAnswer': 2,
+  },
+
+  // SOAL 12
+  {
+    'question': 'Teknologi AI memungkinkan komputer untuk...',
+    'answers': [
+      'Hanya menyimpan gambar',
+      'Hanya mencetak dokumen',
+      'Menggantikan seluruh perangkat keras',
+      'Mempelajari pola dan membantu mengambil keputusan',
+    ],
+    'correctAnswer': 3,
+  },
+
+  // SOAL 13
+  {
+    'question': 'Manakah contoh penggunaan AI dalam kehidupan sehari-hari?',
+    'answers': [
+      'Asisten virtual yang memahami perintah suara',
+      'Meja belajar',
+      'Buku catatan',
+      'Penggaris plastik',
+    ],
+    'correctAnswer': 0,
+  },
+
+  // SOAL 14
+  {
+    'question': 'Apa yang dimaksud dengan phishing?',
+    'answers': [
+      'Cara mempercepat komputer',
+      'Upaya penipuan untuk mencuri informasi pribadi',
+      'Kegiatan membuat dokumen',
+      'Proses menghubungkan jaringan',
+    ],
+    'correctAnswer': 1,
+  },
+
+  // SOAL 15
+  {
+    'question': 'Informasi berikut yang tidak boleh dibagikan sembarangan di internet adalah...',
+    'answers': [
+      'Nama mata pelajaran',
+      'Hobi membaca',
+      'Kata sandi akun',
+      'Jenis musik kesukaan',
+    ],
+    'correctAnswer': 2,
+  },
+
+  // SOAL 16 - GAMBAR
+  {
+    'question': 'Perhatikan gambar berikut. Perangkat apakah yang digunakan untuk mencetak dokumen?',
+    'image': 'assets/images/soal_printer.png',
+    'answers': [
+      'Monitor',
+      'Printer',
+      'Scanner',
+      'Speaker',
+    ],
+    'correctAnswer': 1,
+  },
+
+  // SOAL 17 - GAMBAR
+  {
+    'question': 'Perhatikan gambar berikut. Apa nama perangkat tersebut?',
+    'image': 'assets/images/soal_processor.png',
+    'answers': [
+      'Processor',
+      'Mouse',
+      'Keyboard',
+      'Flashdisk',
+    ],
+    'correctAnswer': 0,
+  },
+
+  // SOAL 18 - GAMBAR
+  {
+    'question': 'Perhatikan gambar berikut. Perangkat apakah yang digunakan untuk menghubungkan perangkat ke jaringan Wi-Fi?',
+    'image': 'assets/images/soal_router.png',
+    'answers': [
+      'Printer',
+      'Scanner',
+      'Router',
+      'Monitor',
+    ],
+    'correctAnswer': 2,
+  },
+
+  // SOAL 19 - GAMBAR
+  {
+    'question': 'Perhatikan gambar berikut. Teknologi apakah yang ditunjukkan?',
+    'image': 'assets/images/soal_ai.png',
+    'answers': [
+      'Teknologi penyimpanan',
+      'Artificial Intelligence',
+      'Perangkat input',
+      'Jaringan kabel',
+    ],
+    'correctAnswer': 1,
+  },
+
+  // SOAL 20 - GAMBAR
+  {
+    'question': 'Perhatikan gambar berikut. Ancaman keamanan digital apakah yang ditunjukkan?',
+    'image': 'assets/images/soal_phishing.png',
+    'answers': [
+      'Phishing',
+      'Browsing',
+      'Downloading',
+      'Printing',
+    ],
+    'correctAnswer': 0,
+  },
+];
 
   Future<void> _checkAnswer() async {
     if (_selectedAnswer == -1 || _answered) return;
