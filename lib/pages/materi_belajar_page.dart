@@ -925,6 +925,7 @@ class _MateriBelajarPageState extends State<MateriBelajarPage> {
                 'saling mendukung agar komunikasi dan pertukaran data '
                 'dalam jaringan dapat berjalan dengan baik.',
             'ikon': Icons.router_rounded,
+            'gambar': 'assets/images/jaringan3.png',
           },
           {
             'judul': 'Topologi Jaringan Komputer',
@@ -959,6 +960,7 @@ class _MateriBelajarPageState extends State<MateriBelajarPage> {
                 'perangkat, kebutuhan komunikasi, biaya, dan kondisi '
                 'lingkungan jaringan.',
             'ikon': Icons.hub_rounded,
+            'gambar': 'assets/images/jaringan5.png',
           },
           {
             'judul': 'Mengenal Internet dan Layanannya',
@@ -995,6 +997,7 @@ class _MateriBelajarPageState extends State<MateriBelajarPage> {
                 'website adalah salah satu layanan yang dapat '
                 'diakses melalui internet.',
             'ikon': Icons.language_rounded,
+            'gambar': 'assets/images/jaringan6.png',
           },
           {
             'judul': 'Cara Kerja Internet',
@@ -1030,6 +1033,7 @@ class _MateriBelajarPageState extends State<MateriBelajarPage> {
                 'server memberikan data, halaman pembelajaran dapat '
                 'ditampilkan dan digunakan oleh siswa.',
             'ikon': Icons.sync_alt_rounded,
+            'gambar': 'assets/images/jaringan7.png',
           },
           {
             'judul': 'Keamanan dan Etika Menggunakan Internet',
@@ -1067,6 +1071,7 @@ class _MateriBelajarPageState extends State<MateriBelajarPage> {
                 'berkomunikasi tanpa mengabaikan keamanan serta '
                 'tanggung jawab sebagai pengguna.',
             'ikon': Icons.security_rounded,
+            'gambar': 'assets/images/jaringan.png',
           },
           {
             'jenis': 'aktivitas',
@@ -1105,6 +1110,7 @@ class _MateriBelajarPageState extends State<MateriBelajarPage> {
                 'tepat, aman, dan bertanggung jawab dalam kehidupan '
                 'sehari-hari.',
             'ikon': Icons.school_rounded,
+            'gambar': 'assets/images/jaringan2.png',
           },
         ];
 
@@ -1135,6 +1141,7 @@ class _MateriBelajarPageState extends State<MateriBelajarPage> {
                 'menggunakan teknologi secara lebih aman, nyaman, '
                 'dan bertanggung jawab.',
             'ikon': Icons.security_rounded,
+            'gambar': 'assets/images/keamanan.png',
           },
           {
             'judul': 'Tujuan dan Pentingnya Keamanan Digital',
@@ -1164,6 +1171,7 @@ class _MateriBelajarPageState extends State<MateriBelajarPage> {
                 'oleh semua pengguna, baik ketika menggunakan '
                 'komputer, smartphone, maupun layanan internet.',
             'ikon': Icons.verified_user_rounded,
+            'gambar': 'assets/images/keamanan1.png',
           },
           {
             'judul': 'Data Pribadi dan Privasi Digital',
@@ -1225,6 +1233,7 @@ class _MateriBelajarPageState extends State<MateriBelajarPage> {
                 'sehingga pengguna perlu berhati-hati saat menerima '
                 'pesan, mengunduh file, atau membuka tautan.',
             'ikon': Icons.warning_rounded,
+            'gambar': 'assets/images/keamanan2.png',
           },
           {
             'judul': 'Cara Membuat Kata Sandi yang Kuat',
@@ -1255,6 +1264,7 @@ class _MateriBelajarPageState extends State<MateriBelajarPage> {
                 'Ingat, kata sandi merupakan informasi rahasia '
                 'yang harus dijaga oleh pemilik akun.',
             'ikon': Icons.lock_rounded,
+            'gambar': 'assets/images/keamanan2.png',
           },
 
           {
@@ -1303,6 +1313,7 @@ class _MateriBelajarPageState extends State<MateriBelajarPage> {
                 'Kode OTP bersifat rahasia. Pihak lain yang meminta '
                 'kode tersebut dengan alasan apa pun perlu diwaspadai.',
             'ikon': Icons.phonelink_lock_rounded,
+            'gambar': 'assets/images/keamanan4.png',
           },
           {
             'judul': 'Mengenal Phishing dan Penipuan Online',
@@ -1334,6 +1345,7 @@ class _MateriBelajarPageState extends State<MateriBelajarPage> {
                 'informasi pribadi dan jangan mengunduh lampiran '
                 'yang tidak diketahui sumbernya.',
             'ikon': Icons.link_off_rounded,
+            'gambar': 'assets/images/keamanan5.png',
           },
           {
             'judul': 'Keamanan Saat Menggunakan Internet',
@@ -1371,6 +1383,7 @@ class _MateriBelajarPageState extends State<MateriBelajarPage> {
                 'berkomunikasi, dan melakukan aktivitas lainnya '
                 'melalui internet.',
             'ikon': Icons.public_rounded,
+            'gambar': 'assets/images/keamanan.png',
           },
           {
             'judul': 'Sikap Bijak dan Etika Digital',
@@ -1401,6 +1414,7 @@ class _MateriBelajarPageState extends State<MateriBelajarPage> {
                 'mampu melindungi diri sendiri sekaligus menghormati '
                 'orang lain di lingkungan digital.',
             'ikon': Icons.groups_rounded,
+            'gambar': 'assets/images/keamanan3.png',
           },
 
           {
@@ -1445,6 +1459,7 @@ class _MateriBelajarPageState extends State<MateriBelajarPage> {
                 'memanfaatkan teknologi secara aman, bijak, '
                 'dan bertanggung jawab dalam kehidupan sehari-hari.',
             'ikon': Icons.school_rounded,
+            'gambar': 'assets/images/keamanan_digital.png',
           },
         ];
 
@@ -1474,6 +1489,7 @@ class _MateriBelajarPageState extends State<MateriBelajarPage> {
                 'data, pola, instruksi, dan model yang dirancang '
                 'oleh manusia.',
             'ikon': Icons.smart_toy_rounded,
+            'gambar': 'assets/images/ai6.png',
           },
           {
             'judul': 'Sejarah dan Perkembangan AI',
@@ -1507,6 +1523,7 @@ class _MateriBelajarPageState extends State<MateriBelajarPage> {
                 'konten baru, seperti teks, gambar, suara, dan kode '
                 'berdasarkan perintah pengguna.',
             'ikon': Icons.history_rounded,
+            'gambar': 'assets/images/ai.png',
           },
           {
             'judul': 'Cara Kerja Artificial Intelligence',
@@ -1539,6 +1556,7 @@ class _MateriBelajarPageState extends State<MateriBelajarPage> {
                 'pola yang telah dipelajari untuk mengenali objek '
                 'di dalam gambar tersebut.',
             'ikon': Icons.settings_suggest_rounded,
+            'gambar': 'assets/images/ai1.png',
           },
           {
             'judul': 'Jenis dan Teknologi dalam AI',
@@ -1574,6 +1592,7 @@ class _MateriBelajarPageState extends State<MateriBelajarPage> {
                 'Setiap teknologi memiliki kemampuan dan kegunaan '
                 'yang berbeda sesuai dengan kebutuhan penerapannya.',
             'ikon': Icons.psychology_rounded,
+            'gambar': 'assets/images/ai4.png',
           },
           {
             'jenis': 'aktivitas',
@@ -1623,6 +1642,7 @@ class _MateriBelajarPageState extends State<MateriBelajarPage> {
                 'membantu manusia melakukan berbagai kegiatan '
                 'dengan lebih praktis.',
             'ikon': Icons.devices_rounded,
+            'gambar': 'assets/images/ai6.png',
           },
           {
             'judul': 'Pemanfaatan AI dalam Dunia Pendidikan',
@@ -1659,6 +1679,7 @@ class _MateriBelajarPageState extends State<MateriBelajarPage> {
                 'alat pendukung untuk meningkatkan pengalaman '
                 'belajar.',
             'ikon': Icons.school_rounded,
+            'gambar': 'assets/images/ai2.png',
           },
           {
             'judul': 'Manfaat dan Kelebihan AI',
@@ -1688,6 +1709,7 @@ class _MateriBelajarPageState extends State<MateriBelajarPage> {
                 'teknologi ini dapat menghasilkan informasi '
                 'yang kurang tepat.',
             'ikon': Icons.trending_up_rounded,
+            'gambar': 'assets/images/ai5.png',
           },
           {
             'judul': 'Dampak dan Risiko Penggunaan AI',
@@ -1722,6 +1744,7 @@ class _MateriBelajarPageState extends State<MateriBelajarPage> {
                 'dan tidak langsung mempercayai semua jawaban '
                 'yang diberikan oleh sistem.',
             'ikon': Icons.warning_rounded,
+            'gambar': 'assets/images/ai3.png',
           },
           {
             'judul': 'Etika Menggunakan Artificial Intelligence',
@@ -1754,6 +1777,7 @@ class _MateriBelajarPageState extends State<MateriBelajarPage> {
                 'memeriksa hasil dan menentukan bagaimana teknologi '
                 'tersebut digunakan.',
             'ikon': Icons.gavel_rounded,
+            'gambar': 'assets/images/ai7.png',
           },
           {
             'jenis': 'aktivitas',
@@ -1796,6 +1820,7 @@ class _MateriBelajarPageState extends State<MateriBelajarPage> {
                 'kritis, memeriksa hasil AI, menjaga data pribadi, '
                 'serta menggunakan teknologi untuk tujuan yang positif.',
             'ikon': Icons.school_rounded,
+            'gambar': 'assets/images/ai4.png',
           },
         ];
 
