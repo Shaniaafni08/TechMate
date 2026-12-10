@@ -43,7 +43,7 @@ class DaftarVideoPage extends StatelessWidget {
       'gambar': 'assets/images/jaringan.png',
     },
     {
-      'judul': 'Keamanan Perangkat Digital',
+      'judul': 'Keamanan Digital',
       'deskripsi': 'Memahami cara melindungi data dan informasi pribadi, mengenali ancaman digital, serta menggunakan internet dengan aman..',
       'file': 'assets/videos/keamanan.mp4',
       'gambar': 'assets/images/keamanan_digital.png',

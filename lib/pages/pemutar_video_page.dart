@@ -105,6 +105,7 @@ class _PemutarVideoPageState extends State<PemutarVideoPage> {
     // Kamu bisa mengubah pertanyaan, pilihan, dan jawaban benar di sini.
     late final List<Map<String, dynamic>> daftarSoal;
 
+    print('JUDUL VIDEO: ${widget.judul}');
     switch (widget.judul) {
       case 'Pengertian Teknologi':
         daftarSoal = [
@@ -210,6 +211,109 @@ class _PemutarVideoPageState extends State<PemutarVideoPage> {
               'Mengirim pesan melalui batu',
             ],
             'jawabanBenar': 0,
+          },
+        ];
+        break;
+
+      case 'Kecerdasan Buatan':
+        daftarSoal = [
+          {
+            'pertanyaan':
+                'Apa yang dimaksud dengan Artificial Intelligence (AI)?',
+            'pilihan': [
+              'Teknologi yang membuat komputer mampu meniru kecerdasan manusia',
+              'Perangkat untuk mencetak dokumen',
+              'Alat untuk menyimpan listrik',
+              'Jaringan untuk menghubungkan kabel',
+            ],
+            'jawabanBenar': 0,
+          },
+          {
+            'pertanyaan':
+                'Manakah contoh penerapan AI dalam kehidupan sehari-hari?',
+            'pilihan': [
+              'Penggaris untuk mengukur',
+              'Asisten virtual yang memahami perintah suara',
+              'Buku untuk mencatat',
+              'Meja untuk belajar',
+            ],
+            'jawabanBenar': 1,
+          },
+          {
+            'pertanyaan': 'Apa kemampuan AI dalam mengolah data?',
+            'pilihan': [
+              'Hanya mencetak data',
+              'Menghapus semua informasi',
+              'Mempelajari pola dari data',
+              'Menggantikan seluruh perangkat komputer',
+            ],
+            'jawabanBenar': 2,
+          },
+        ];
+        break;
+
+      case 'Jaringan dan Internet':
+        daftarSoal = [
+          {
+            'pertanyaan': 'Apa yang dimaksud dengan jaringan komputer?',
+            'pilihan': [
+              'Kumpulan komputer yang saling terhubung untuk berbagi informasi',
+              'Kumpulan buku dalam perpustakaan',
+              'Alat untuk mencetak gambar',
+              'Program untuk menggambar',
+            ],
+            'jawabanBenar': 0,
+          },
+          {
+            'pertanyaan': 'Apa fungsi utama internet?',
+            'pilihan': [
+              'Memperbesar ukuran komputer',
+              'Menghubungkan pengguna untuk bertukar informasi',
+              'Mengisi daya baterai',
+              'Mencetak dokumen secara otomatis',
+            ],
+            'jawabanBenar': 1,
+          },
+          {
+            'pertanyaan': 'Jaringan komputer yang mencakup wilayah kecil seperti sekolah atau rumah disebut...',
+            'pilihan': ['WAN', 'MAN', 'LAN', 'Internet'],
+            'jawabanBenar': 2,
+          },
+        ];
+        break;
+
+      case 'Keamanan Digital':
+        daftarSoal = [
+          {
+            'pertanyaan': 'Apa tujuan utama keamanan digital?',
+            'pilihan': [
+              'Melindungi data dan informasi pribadi',
+              'Membagikan kata sandi kepada orang lain',
+              'Mempermudah penipuan online',
+              'Menghapus semua aplikasi',
+            ],
+            'jawabanBenar': 0,
+          },
+          {
+            'pertanyaan':
+                'Apa yang harus dilakukan ketika menerima tautan mencurigakan?',
+            'pilihan': [
+              'Langsung membukanya',
+              'Membagikannya kepada teman',
+              'Memasukkan kata sandi',
+              'Tidak membukanya dan memeriksa sumbernya',
+            ],
+            'jawabanBenar': 3,
+          },
+          {
+            'pertanyaan': 'Manakah contoh cara menjaga keamanan akun?',
+            'pilihan': [
+              'Menggunakan kata sandi yang mudah ditebak',
+              'Membagikan kata sandi kepada teman',
+              'Menggunakan kata sandi yang kuat dan unik',
+              'Menggunakan kata sandi yang sama untuk semua akun',
+            ],
+            'jawabanBenar': 2,
           },
         ];
         break;
