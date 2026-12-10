@@ -5,20 +5,20 @@ import '../theme/app_theme.dart';
 class GradientScaffold extends StatelessWidget {
   final String title;
   final Widget child;
+  final VoidCallback? onBack;
 
   const GradientScaffold({
     super.key,
     required this.title,
     required this.child,
+    this.onBack,
   });
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
-        decoration: const BoxDecoration(
-          gradient: AppColors.gradient,
-        ),
+        decoration: const BoxDecoration(gradient: AppColors.gradient),
         child: SafeArea(
           child: Column(
             children: [
@@ -31,12 +31,13 @@ class GradientScaffold extends StatelessWidget {
                   children: [
                     IconButton(
                       onPressed: () {
-                        Navigator.pop(context);
+                        if (onBack != null) {
+                          onBack!();
+                        } else {
+                          Navigator.pop(context);
+                        }
                       },
-                      icon: const Icon(
-                        Icons.arrow_back,
-                        color: Colors.white,
-                      ),
+                      icon: const Icon(Icons.arrow_back, color: Colors.white),
                     ),
                     Expanded(
                       child: Text(

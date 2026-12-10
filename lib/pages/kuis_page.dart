@@ -344,6 +344,37 @@ class _KuisPageState extends State<KuisPage> {
     _answered = false;
   }
 
+  Future<bool> _konfirmasiKeluar() async {
+    final hasil = await showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (dialogContext) {
+        return AlertDialog(
+          title: const Text('Keluar dari Kuis?'),
+          content: const Text(
+            'Kamu masih mengerjakan kuis ini. Apakah kamu yakin ingin keluar?',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.pop(dialogContext, false);
+              },
+              child: const Text('Lanjut Kuis'),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.pop(dialogContext, true);
+              },
+              child: const Text('Keluar'),
+            ),
+          ],
+        );
+      },
+    );
+
+    return hasil ?? false;
+  }
+
   void _restartQuiz() {
     setState(() {
       // Acak soal dan pilihan jawaban
@@ -619,6 +650,13 @@ class _KuisPageState extends State<KuisPage> {
 
     return GradientScaffold(
       title: 'Kuis',
+      onBack: () async {
+        final yakinKeluar = await _konfirmasiKeluar();
+
+        if (yakinKeluar && mounted) {
+          Navigator.pop(context);
+        }
+      },
       child: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(
