@@ -648,16 +648,27 @@ class _KuisPageState extends State<KuisPage> {
 
     final int correctAnswer = currentQuestion['correctAnswer'];
 
-    return GradientScaffold(
-      title: 'Kuis',
-      onBack: () async {
-        final yakinKeluar = await _konfirmasiKeluar();
+   return PopScope(
+  canPop: false,
+  onPopInvokedWithResult: (didPop, result) async {
+    if (didPop) return;
 
-        if (yakinKeluar && mounted) {
-          Navigator.pop(context);
-        }
-      },
-      child: SingleChildScrollView(
+    final yakinKeluar = await _konfirmasiKeluar();
+
+    if (yakinKeluar && mounted) {
+      Navigator.pop(context);
+    }
+  },
+  child: GradientScaffold(
+    title: 'Kuis',
+    onBack: () async {
+      final yakinKeluar = await _konfirmasiKeluar();
+
+      if (yakinKeluar && mounted) {
+        Navigator.pop(context);
+      }
+    },
+    child: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -907,6 +918,7 @@ class _KuisPageState extends State<KuisPage> {
           ],
         ),
       ),
-    );
+    ),
+  );
   }
 }
