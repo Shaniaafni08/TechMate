@@ -529,11 +529,15 @@ class _PemutarVideoPageState extends State<PemutarVideoPage> {
                 clipBehavior: Clip.antiAlias,
                 child: Column(
                   children: [
-                    AspectRatio(
-                      aspectRatio: _controller.value.aspectRatio,
-                      child: VideoPlayer(_controller),
+                    Center(
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 750),
+                        child: AspectRatio(
+                          aspectRatio: _controller.value.aspectRatio,
+                          child: VideoPlayer(_controller),
+                        ),
+                      ),
                     ),
-
                     Container(
                       color: const Color(0xFF30205D),
                       padding: const EdgeInsets.symmetric(

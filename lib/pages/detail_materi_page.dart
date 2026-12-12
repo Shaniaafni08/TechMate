@@ -34,25 +34,36 @@ class _DetailMateriPageState extends State<DetailMateriPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Gambar materi
+            // Gambar materi responsif
             Center(
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(20),
-                child: Image.asset(
-                  switch (widget.materi.judul) {
-                    'Pengenalan Teknologi' =>
-                      'assets/images/pengenalan_teknologi.png',
-                    'Sistem Komputer' => 'assets/images/sistem_komputer.png',
-                    'Jaringan dan Internet' =>
-                      'assets/images/jaringan_internet.png',
-                    'Keamanan Digital' => 'assets/images/keamanan_digital.png',
-                    'Artificial Intelligence (AI)' =>
-                      'assets/images/ai.png',
-                    _ => 'assets/images/ai.png',
-                  },
-                  width: double.infinity,
-                  height: 200,
-                  fit: BoxFit.cover,
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 650),
+                child: AspectRatio(
+                  aspectRatio: 16 / 9,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(20),
+                    child: Container(
+                      color: Colors.white,
+                      child: Image.asset(
+                        switch (widget.materi.judul) {
+                          'Pengenalan Teknologi' =>
+                            'assets/images/pengenalan_teknologi.png',
+                          'Sistem Komputer' =>
+                            'assets/images/sistem_komputer.png',
+                          'Jaringan dan Internet' =>
+                            'assets/images/jaringan_internet.png',
+                          'Keamanan Digital' =>
+                            'assets/images/keamanan_digital.png',
+                          'Artificial Intelligence (AI)' =>
+                            'assets/images/ai.png',
+                          _ => 'assets/images/ai.png',
+                        },
+                        width: double.infinity,
+                        height: double.infinity,
+                        fit: BoxFit.contain,
+                      ),
+                    ),
+                  ),
                 ),
               ),
             ),

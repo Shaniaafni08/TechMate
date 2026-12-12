@@ -79,8 +79,8 @@ class WelcomePage extends StatelessWidget {
                     child: Image.asset(
                       'assets/images/robot_techmate.png',
                       width: double.infinity,
-                      height: 250,
-                      fit: BoxFit.cover,
+                      height: 280,
+                      fit: BoxFit.contain,
                       alignment: Alignment.center,
                     ),
                   ),
